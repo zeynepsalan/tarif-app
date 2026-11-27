@@ -30,7 +30,7 @@ Astra kullanımı gerekiyorsa yönetici gerekçesiyle önce kullanıcıya danı�
 - [Rol yönergeleri](docs/development/agents/manager.md) ve [görev/rapor şablonu](docs/development/TASK-TEMPLATE.md) kullan. Bu belgeler otomatik yüklenen ajan yapılandırması veya çalışan altyapı kanıtı değildir. Ana uygulama kodlaması henüz başlamadı.
 
 ## Bilgiyi nerede bulursun?
-- GitHub hedefi: `https://github.com/zeynepsalan/tarif-app.git` (U-52/K-066). Yeni depo oluşturma; gerçek origin/push durumunu kontrol et. Hedef kayıtlı olması bağlantının kurulduğu anlamına gelmez.
+- GitHub deposu: `https://github.com/zeynepsalan/tarif-app.git` (U-52/K-066). U-59 ile origin bağlandı, main → origin/main ilk pushu başarılı. Yeni depo oluşturma; her işlemde güncel dal/remote durumunu doğrula. Önceki erişim hataları tarihseldir; mevcut izinleri tekrar kontrol et.
 - Proje defteri sunucu/subdomain yayını ve erişim durumu: [DEPLOYMENT.md](docs/development/DEPLOYMENT.md)
 - Geliştirme orkestrasyonu görüşmesi / roller / görev düzeni: [ORCHESTRATION.md](docs/development/ORCHESTRATION.md)
 - Kullanıcı için HTML proje defteri: [index.html](project-hub/index.html); bakım rehberi: [tracking/README.md](docs/tracking/README.md)

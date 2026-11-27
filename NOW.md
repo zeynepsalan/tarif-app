@@ -15,6 +15,8 @@ Bağlam/gereksinim toplama ve teknoloji seçimi aşamasındayız. Depoda bağlam
 - Ayrıntılar: [ürün](docs/product/PRODUCT.md), [akışlar](docs/product/FLOWS.md), [teknik](docs/technical/SPEC.md), [kararlar](docs/decisions/DECISIONS.md).
 
 ## Son işlem
+2026-11-27, U-59 — Push başarılı: `origin` https://github.com/zeynepsalan/tarif-app.git olarak bağlandı. İlk commit `369ee6c`, `git push -u origin main` ile GitHub'a gönderildi; main artık origin/main'i takip ediyor. Bu başarılı sonucu belgeleyen son kayıt ayrıca commit/push edilecek. Takip sayfası --check, JSON doğrulaması, kimlik bilgisi desen taraması ve git diff --cached --check geçti. Ana tarif uygulaması veya deployment başlamadı. Sonraki pushlar mevcut izinler korunursa bu konuşmadan yapılabilir; her seferinde güncel Git/remote durumu kontrol edilir.
+
 2026-11-27, U-59: Erişim düzeldi. GitHub CLI oturumu başarılı, GitHub ağı erişilebilir; uzak depo boş refs döndürdü. Yerel `main` Git deposu oluşturuldu, K-066 hedefi için ilk commit/push hazırlanıyor. Önceki erişim engelleri tarihseldir. Orkestrasyonun gerçek ajan/worktree akışı henüz kurulmadı; ana uygulama geliştirmesi başlamadı.
 
 2026-11-27, U-58: Kullanıcı erişimin bu konuşmada düzeltilmesini ve ileride push isteğinde Codex'in işlemi yapabilmesini istiyor. Yeni oturum önerisi yerine mevcut Codex CLI konuşmasında /permissions ekranını açıp seçenekleri paylaşması istendi. Etkin sandbox sınırları henüz değişmedi; izinler kullanıcı arayüzünden değişince önce Git/ağ erişimi doğrulanacak, sonra K-066 hedefinde mevcut push yetkisiyle devam edilecek.
