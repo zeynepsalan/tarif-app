@@ -1,0 +1,218 @@
+{
+  "description": "Yalnız yeniden okunabilir öğretici teknik soruların ve cevaplarının okunabilir özeti. Örnekler: LangGraph, Supabase, veri modeli ve teknoloji kavramları. Durum/ilerleme/engel/sonraki adım soruları burada yer almaz; NOW.md, açık konular ve konuşma geçmişinde tutulur. Bunlar birebir asistan transkripti değildir. Eski öğretici cevaplar silinmez; yeni bilgiler revisions alanına eklenir. Kimlikler yeniden numaralanmaz.",
+  "entries": [
+    {
+      "id": "TQ-001",
+      "category": "LangGraph",
+      "date": "2026-11-25",
+      "source": "U-21",
+      "title": "LangGraph nedir, bu projede nasıl kullanılır?",
+      "question": "Şimdi kullanacağımız teknolojileri seçicez. Ben açıkcası çok bir fikir sahibi değilim ancak projemde lang-graph kullanmak istiyorum. lang graph konseptini de anlamak istiyorum.",
+      "answer": [
+        "LangGraph, bir işi adımlara ayırıp hangi adımın ne zaman çalışacağını yönettiğimiz bir araçtır. Normal kod ve yapay zekâ çağrıları aynı iş akışında yer alabilir.",
+        "Node bir işlem adımıdır: uygun tarifleri bulmak veya yeni tarif üretmek gibi. Edge bu adımlar arasındaki bağlantıdır; koşullu bağlantı sonucu farklı yola yönlendirir. State ise kategori, kişi sayısı, envanter ve reddedilen tarifler gibi paylaşılan veridir.",
+        "Örnek akış: isteği ve envanteri oku → uygun tarifleri bul → eşit ağırlıklı seçim yap → kayıtlı tarifi getir veya yeni tarif üret → kontrol et → uygun yeni tarifi kaydet → göster.",
+        "Her node ayrı bir agent veya model çağrısı olmak zorunda değildir. Zar kuralı ve miktar hesapları normal kodla yapılabilir; yeni tarif için dil modeline gidilir. Model ve sağlayıcı LangGraph'tan ayrı seçilir.",
+        "Kalıcı checkpointer ile LangGraph yürütme durumu korunabilir. Bu, dolabı ve pişirme adımlarını kendiliğinden saklamaz; uygulama verilerini ayrıca kaydetmek gerekir."
+      ],
+      "revisions": [
+        {
+          "date": "2026-11-25",
+          "source": "U-22",
+          "text": "Bu proje için TypeScript ve LangGraph TypeScript seçildi."
+        },
+        {
+          "date": "2026-11-26",
+          "source": "U-25",
+          "text": "Geliştirme tariflerini Codex hazırlayacak; canlı model/sağlayıcı daha sonra seçilecek."
+        }
+      ],
+      "links": [
+        {
+          "label": "LangGraph genel bakış",
+          "url": "https://docs.langchain.com/oss/javascript/langgraph/overview"
+        },
+        {
+          "label": "State, node ve edge",
+          "url": "https://docs.langchain.com/oss/javascript/langgraph/graph-api"
+        },
+        {
+          "label": "Kalıcılık",
+          "url": "https://docs.langchain.com/oss/javascript/langgraph/persistence"
+        }
+      ]
+    },
+    {
+      "id": "TQ-002",
+      "category": "Web altyapısı",
+      "date": "2026-11-25",
+      "source": "U-22",
+      "title": "Next.js ve React yalnızca frontend için mi?",
+      "question": "next.js ve reactı front tarafında kullanıyoruz anladığım kadarıyla.",
+      "answer": [
+        "React ile dolap listesi, tarif sayfası ve alt bar gibi kullanıcı arayüzü bileşenlerini oluştururuz.",
+        "Next.js React üzerine kurulu bir web çatısıdır. Arayüzün yanında sunucu tarafında çalışan işlemleri ve HTTP/API uçlarını da barındırabilir.",
+        "Örneğin Tarif öner isteğini karşılayan, kullanıcıyı kontrol eden ve LangGraph akışını çalıştıran sunucu kodu Next.js içinde bulunabilir. Çalıştırma ortamı ve barındırma ayrıntıları henüz belirlenmedi."
+      ],
+      "revisions": [
+        {
+          "date": "2026-11-26",
+          "source": "U-25",
+          "text": "Next.js + React kullanıcı tarafından onaylandı (K-041)."
+        }
+      ],
+      "links": [
+        {
+          "label": "Next.js dokümanları",
+          "url": "https://nextjs.org/docs"
+        },
+        {
+          "label": "Sunucu uçları",
+          "url": "https://nextjs.org/docs/app/getting-started/route-handlers"
+        }
+      ]
+    },
+    {
+      "id": "TQ-003",
+      "category": "Veritabanı",
+      "date": "2026-11-25",
+      "source": "U-22",
+      "title": "Supabase tam olarak ne oluyor ve bize ne sağlar?",
+      "question": "database olarak supabase kulanabilirz. Supabase tam olarak ne oluyor ve bize ne sağlar?",
+      "answer": [
+        "Supabase uygulamanın veri ve hesap altyapısını sunan bir backend platformudur. Merkezinde PostgreSQL veritabanı bulunur; Auth, Storage, Realtime ve API araçları da sunar.",
+        "Dolaptaki malzemeler ve miktarları, üretilen tarifler, favoriler, yapım tarihleri, aktif tarif ve işaretlenen adımlar PostgreSQL'de tutulabilir.",
+        "Supabase Auth kayıt, giriş ve oturum yönetimi sağlar. Kullanıcının yalnız kendi dolabına erişmesi için kimlik doğrulama ve satır düzeyinde erişim kurallarını (RLS) uygulamamız gerekir.",
+        "Veriler merkezi olarak tutulduğu için başka cihazda aynı hesapla yüklenebilir. Anlık açık ekran güncellemeleri için Realtime kullanılabilir; kayıtlı veriyi başka cihazdan görmek Realtime'ı zorunlu kılmaz.",
+        "Storage görsel ve dosya saklayabilir. Bu araç mevcut diye tarif fotoğrafı özelliği kararlaştırılmış değildir.",
+        "Tarifi yaptım ve onay sonrasında uygulama kodumuz güncel miktarları düşürür, yapım tarihini kaydeder ve aktif pişirmeyi kapatır. Supabase veriyi saklar; tarif seçimi ve tüketim kurallarını bizim geliştirmemiz gerekir."
+      ],
+      "revisions": [
+        {
+          "date": "2026-11-26",
+          "source": "U-23",
+          "text": "Giriş e-posta/şifre olacak. Realtime şimdilik kullanılmayacak."
+        },
+        {
+          "date": "2026-11-26",
+          "source": "U-25",
+          "text": "Supabase Auth onaylandı (K-042)."
+        }
+      ],
+      "links": [
+        {
+          "label": "PostgreSQL veritabanı",
+          "url": "https://supabase.com/docs/guides/database/overview"
+        },
+        {
+          "label": "Auth",
+          "url": "https://supabase.com/docs/guides/auth"
+        },
+        {
+          "label": "Erişim politikaları",
+          "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+        }
+      ]
+    },
+    {
+      "id": "TQ-006",
+      "category": "Veritabanı",
+      "date": "2026-11-26",
+      "source": "U-31",
+      "title": "Veri modeli ne demek?",
+      "question": "Burada veri modeli dediğimiz şey ne oluyor?",
+      "answer": [
+        "Veri modeli, uygulamada hangi bilgileri saklayacağımızı, her kaydın hangi alanları taşıyacağını ve kayıtların birbirine nasıl bağlanacağını belirleyen plandır. Veritabanının düzeni için bir taslak gibi düşünülebilir.",
+        "Örneğin Malzeme kaydı yumurtanın adını ve izinli birimini (adet) tanımlar. Dolap kaydı ise hangi kullanıcının bu malzemeden kaç adet bulundurduğunu tutar. Yumurta bilgisi ile bir kişinin yumurta miktarı farklı şeylerdir.",
+        "Tarifin adı, kategorisi ve adımları; tarifte hangi malzemeden ne kadar kullanıldığı; kullanıcının favorileri ve yapım tarihleri birbirine bağlı kayıtlar olarak ele alınır. Aktif pişirme kaydı hangi kullanıcının hangi tarifi yaptığını ve hangi adımları işaretlediğini bağlar. Bunlar kavram örnekleridir; fiziksel tablo adları/şema bu cevapla seçilmiş değildir.",
+        "Örnek senaryo: Dolapta 6 yumurta, tarifte kullanılan 2 yumurta varsa tamamlama onayı sonrası miktar 4 olur; tarifin kendisi korunur ve kullanıcı için yapım tarihi kaydedilir. Sayılar açıklama içindir; gerçek kullanıcı verisi değildir.",
+        "Veri modeli miktarın yanlış yerde tutulmasını, kullanıcıların verilerinin karışmasını ve tarif bilgilerinin gereksiz tekrarlanmasını önlememize yardımcı olur. Mevcut ürün kurallarını teknik kayıtlara çevirir; yeni özellik kararı vermez.",
+        "Supabase veritabanı altyapısıdır. Veri modeli, bu altyapıda oluşturacağımız tabloların ve ilişkilerin planıdır. Proje defterindeki UML veri ilişkileri görünümü bunun kavramsal taslağıdır; henüz gerçek tablo/migration kurulmadı."
+      ],
+      "revisions": [],
+      "links": [
+        {
+          "label": "Teknik gereksinimler",
+          "url": "../docs/technical/SPEC.md"
+        }
+      ]
+    },
+    {
+      "id": "TQ-007",
+      "category": "Veri modeli ve UML",
+      "date": "2026-11-26",
+      "source": "U-33",
+      "title": "Malzeme ile tarif malzemesi arasındaki fark nedir?",
+      "question": "burayı tam anlamadım malzeme 1->0* tarif malzemesi tam olarak neye denk geliyor",
+      "answer": [
+        "Malzeme ürünün tanımıdır: Yumurta, izinli birimi adet. Tarif malzemesi ise bu ürünün belirli bir tarifteki kullanımıdır; örneğin Menemen — Yumurta — 2 adet ve Omlet — Yumurta — 3 adet iki ayrı tarif malzemesi kaydıdır. Örnek miktarlar açıklama amaçlıdır.",
+        "Yumurta için tek malzeme tanımı bulunurken, her tarifin yumurta kullanımı ayrı miktarlı bağlantı olarak tutulur. Bir tarif malzemesi kaydı tam bir malzemeye bağlıdır; malzemenin kendisi birçok kullanım kaydında yer alabilir.",
+        "Bu ilişki bir malzeme kaydının sıfır, bir veya birçok tarif malzemesi kaydında kullanılabileceğini anlatır. Buradaki sayılar tüketilen miktarı değil, birbirine bağlanan kayıtların sayısını gösterir.",
+        "0..* içindeki 0, bir ürünün henüz hiçbir tarifte kullanılmamış olabileceğini gösterir. Yıldız, bir üst sınır koymadan birçok kullanım kaydı olabileceğini gösterir.",
+        "Bu, tarifin sıfır malzemeli olacağı veya yumurtanın sıfır adet olacağı anlamına gelmez. Tarif → Tarif malzemesi ayrı ilişkidir; kavramsal taslakta 1..* olarak gösterilir.",
+        "Bu çizim mevcut ürün kurallarından türetilmiş kavramsal modeldir; henüz fiziksel veritabanı tabloları kurulmadı."
+      ],
+      "revisions": [
+        {
+          "date": "2026-11-26",
+          "source": "U-34",
+          "text": "Kullanıcı çokluk gösterimini zaten bildiğini, sorusunun Malzeme ile Tarif malzemesi kayıtlarının farkına yönelik olduğunu ve açıklamayı anladığını belirtti. Notun başlığı ve anlatım sırası bu kavramsal ayrıma odaklandı."
+        }
+      ],
+      "links": [
+        {
+          "label": "Kavramsal UML görünümü",
+          "url": "#uml"
+        }
+      ]
+    },
+    {
+      "id": "TQ-008",
+      "category": "Veritabanı",
+      "date": "2026-11-26",
+      "source": "U-37",
+      "title": "Migration dosyaları ne oluyor?",
+      "question": "Öncelikle bir şey sormak istiyorum. Migration dosyaları ne oluyor?",
+      "answer": [
+        "Migration dosyası, veritabanının yapısını oluşturan veya değiştiren komutları saklayan sürümlü bir dosyadır. Supabase için genellikle SQL dosyaları kullanılır. Tablo oluşturma, alan ekleme veya erişim kurallarını değiştirme gibi işlemler kaydedilebilir.",
+        "Veri modeli neyi nasıl saklayacağımızın planıdır; migration bu planı veritabanında kuran veya değiştiren uygulanabilir komutlardır.",
+        "Örnek: ilk dosya malzemeler tablosunu, sonraki dosya kullanıcıların dolap kayıtlarını oluşturabilir. Daha sonra tarif tablosuna bir alan eklemek gerekirse bu değişiklik yeni dosyaya yazılır. Bunlar açıklama örnekleridir; bu konuşmada gerçek migration dosyası veya şema oluşturulmadı.",
+        "Dosyalar sıralı uygulanır; hangi değişikliklerin yapıldığı takip edilir. Böylece geliştirme ortamındaki aynı yapıyı test veya canlı ortamda da kurabiliriz. Supabase örneklerinde migration dosyaları supabase/migrations altında tutulur.",
+        "Dolaptaki yumurta miktarının 6’dan 4’e düşmesi normal uygulama veri güncellemesidir; bu işlem için her seferinde migration yazılmaz. Migration daha çok bu bilgileri tutan tablo/alan/kuralların yapısıyla ilgilidir; gerektiğinde veri dönüştürme adımları da içerebilir.",
+        "Migration bir veritabanı yedeği değildir ve bütün değişikliklerin kendiliğinden geri alınacağını garanti etmez. Şu an yalnız kavram açıklandı; veritabanı üzerinde işlem yapılmadı."
+      ],
+      "revisions": [],
+      "links": [
+        {
+          "label": "Supabase migration rehberi",
+          "url": "https://supabase.com/docs/guides/deployment/database-migrations"
+        }
+      ]
+    },
+    {
+      "id": "TQ-009",
+      "category": "Git ve GitHub",
+      "date": "2026-11-27",
+      "source": "U-49",
+      "title": "GitHub CLI oturumu nasıl doğrulanır?",
+      "question": "oturumu nasıl doğrulayacağım?",
+      "answer": [
+        "Terminalde gh auth login --hostname github.com --git-protocol https --web komutunu çalıştır. Git işlemleri için kimlik doğrulama sorulursa Y seç.",
+        "Terminaldeki tek kullanımlık kodu açılan GitHub sayfasına gir ve kendi hesabınla GitHub CLI yetkilendirmesini tamamla. Tarayıcı açılmazsa terminalde verilen adresi kullan.",
+        "Sonra gh auth status komutuyla girişin başarılı olduğunu kontrol et.",
+        "GitHub CLI girişi, projede Git deposu oluşturma, uzak depoya bağlama veya push işlemlerini otomatik gerçekleştirmez."
+      ],
+      "revisions": [],
+      "links": [
+        {
+          "label": "GitHub CLI giriş rehberi",
+          "url": "https://cli.github.com/manual/gh_auth_login"
+        },
+        {
+          "label": "Oturum kontrolü",
+          "url": "https://cli.github.com/manual/gh_auth_status"
+        }
+      ]
+    }
+  ]
+}

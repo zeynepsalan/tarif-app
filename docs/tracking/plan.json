@@ -1,0 +1,180 @@
+{
+  "updated": "2026-11-27",
+  "title": "Tarif / Proje defteri",
+  "phasePolicy": "Fazlar Codex'in önerdiği uygulama sırasıdır; takvim veya kullanıcı tarafından onaylanmış teslim taahhüdü değildir.",
+  "current": "Ürün bağlamı ve teknik hazırlık",
+  "next": "Ekip orkestrasyonunu işler hale getirmek",
+  "productState": "Tarif uygulamasının kodu henüz yazılmadı. Bu sayfa ayrı bir proje takip aracıdır.",
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Bağlam ve kapsam",
+      "status": "current",
+      "summary": "Temel kapsam ve teknoloji kararları kayıtlı. Uygulama geliştirmesinden önce ekip orkestrasyonu hazırlanıyor; roller belirlendi, çalışma zamanı doğrulaması bekliyor.",
+      "deliverables": [
+        "Ürün fikri, MVP kapsamı ve kullanıcı akışları",
+        "Kategorili kararlar ve değişiklik geçmişi",
+        "TypeScript, Next.js/React, LangGraph TS, Supabase ve Auth seçimleri"
+      ],
+      "remaining": [
+        "Tek tarif / birden çok alternatif kararı",
+        "Birim dönüşümleri ve kişi sayısı sınırları",
+        "Üretim engelinde uygun kayıt da yoksa davranış"
+      ],
+      "acceptance": "Geliştirmeyi etkileyen açık kuralların karara bağlanması.",
+      "sources": [
+        "docs/product/PRODUCT.md",
+        "docs/OPEN-QUESTIONS.md",
+        "docs/decisions/DECISIONS.md"
+      ],
+      "transitionAssessment": {
+        "source": "U-36",
+        "by": "Codex",
+        "readyForP1Planning": true,
+        "note": "P0 henüz kapatılmadı, P1 başlatılmadı. Kullanıcı önce yeni konular anlatacak; kapsam değişirse ilgili fazlar güncellenecek."
+      }
+    },
+    {
+      "id": "P1",
+      "title": "Veri modeli ve temel kurulum",
+      "status": "planned",
+      "summary": "Hesap, dolap ve tarif verilerinin birbirine nasıl bağlanacağını kurmak.",
+      "deliverables": [
+        "Veri şeması ve migration dosyaları",
+        "Next.js / TypeScript proje kurulumu",
+        "Supabase bağlantısı, Auth ve kullanıcıya özel erişim kuralları",
+        "Ortak ürünler ve yalnız sahibine görünen özel ürünler; ürüne göre izinli birimler"
+      ],
+      "remaining": [
+        "Kayıt, e-posta doğrulama ve parola sıfırlama ayrıntıları"
+      ],
+      "acceptance": "Kullanıcı giriş yapar; kendi verisine erişir. İkinci kullanıcı ilk kullanıcının dolabını okuyamaz.",
+      "sources": [
+        "docs/technical/SPEC.md"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Dolabım",
+      "status": "planned",
+      "summary": "Malzeme eklemek, miktarları doğru tutmak ve düzeltmek.",
+      "deliverables": [
+        "Yazım ve ı/i farklarına toleranslı öneriler; kullanıcıya özel yeni ürün",
+        "Harf duyarsız tam eşleşme; tekrar eklemede miktar toplama",
+        "Ekle / sil / düzenle, temel malzemelerde var-yok"
+      ],
+      "remaining": [
+        "Ürünlerin izinli birim listeleri, özel ürünün birim seçimi ve yaklaşık ölçüler"
+      ],
+      "acceptance": "200 g un üzerine 300 g eklenince 500 g olur. Yumurta ve yumurta aynı üründür; yumurtaa ayrı üründür. Yumurtaa da yumurta önerisini gösterir; öneri seçilmeden ayrı eklenirse yalnız sahibine görünür. Yumurta için yalnız adet vardır.",
+      "sources": [
+        "docs/product/FLOWS.md",
+        "docs/technical/SPEC.md"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Tarif önerisi ve LangGraph",
+      "status": "planned",
+      "summary": "Envantere ve tercihlere uygun, çeşitlilik sağlayan öneriler.",
+      "deliverables": [
+        "Kategori, kişi sayısı, zorluk ve yalnız elimdekiler",
+        "Eşit ağırlıklı kayıtlı tarif / yeni üretim seçimi",
+        "Yeniden öner dışlamaları, üretim kontrolü ve veritabanına kayıt",
+        "Codex tarafından hazırlanacak geliştirme tarifleri"
+      ],
+      "remaining": [
+        "Yeniden öner zincirinin sınır durumları",
+        "Üretim engelinde boş uygun havuz"
+      ],
+      "acceptance": "Yalnız elimdekiler açıkken miktarlar seçilen kişi sayısına yeter; Yeniden önerde geçilen tarif aynı zincirde dönmez.",
+      "sources": [
+        "docs/technical/SPEC.md",
+        "docs/decisions/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Pişirme ve Mutfağım",
+      "status": "planned",
+      "summary": "Bir tarifi başlatmak, kaldığı yerden devam etmek ve bitirmek.",
+      "deliverables": [
+        "Tek aktif tarif ve alt bar",
+        "İsteğe bağlı adım tikleri, ilerleme, cihazlar arası devam",
+        "Onaylı tamamlama ve tek seferlik güncel envanter düşümü",
+        "Onaylı iptal; favoriler ve tarif altında yapım tarihleri"
+      ],
+      "remaining": [
+        "Adım yüzdesinin hesap ayrıntısı"
+      ],
+      "acceptance": "Bitirme onayı bir kez düşer. Onaydan vazgeçme tarife döner. İptal düşüm/geçmiş oluşturmaz; favori korunur.",
+      "sources": [
+        "docs/product/FLOWS.md"
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "MVP doğrulaması",
+      "status": "planned",
+      "summary": "Kendi kullanımımızda ve yakın çevrede gerçek akışları denemek.",
+      "deliverables": [
+        "Temel akış ve veri tutarlılığı kontrolleri",
+        "Masaüstü / telefon tarayıcısı gözlemleri",
+        "Hata durumları ve kullanıcı geri bildirimleri"
+      ],
+      "remaining": [
+        "Kullanıcı kabul ölçütlerini somutlaştırma"
+      ],
+      "acceptance": "Kararlaştırılan ana akışlar doğrulanır; açık hatalar ve kabul durumu ayrı raporlanır.",
+      "sources": [
+        "NOW.md"
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "Yayına hazırlık",
+      "status": "deferred",
+      "summary": "Hazır olduğumuzda canlı servisleri ve başlangıç tariflerini belirlemek.",
+      "deliverables": [
+        "Birlikte seçilen başlangıç tarif seti",
+        "Yapay zekâ sağlayıcısı, model ve bütçe",
+        "Barındırma ve yayın hazırlığı"
+      ],
+      "remaining": [
+        "Sağlayıcı / model / barındırma henüz seçilmedi",
+        "Yayın için ayrıca kullanıcı yetkisi gerekir"
+      ],
+      "acceptance": "Canlı yapılandırma ve yayın kontrolleri tamamlanır; yayın kullanıcı yetkisiyle yapılır.",
+      "sources": [
+        "docs/technical/SPEC.md"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "name": "TypeScript",
+      "role": "Ortak programlama dili",
+      "source": "K-037"
+    },
+    {
+      "name": "Next.js + React",
+      "role": "Web arayüzü ve sunucu işlemleri",
+      "source": "K-041"
+    },
+    {
+      "name": "LangGraph TS",
+      "role": "Tarif öneri akışı",
+      "source": "K-037"
+    },
+    {
+      "name": "Supabase PostgreSQL",
+      "role": "Kalıcı uygulama verisi",
+      "source": "K-038"
+    },
+    {
+      "name": "Supabase Auth",
+      "role": "E-posta / şifre girişi",
+      "source": "K-042"
+    }
+  ]
+}

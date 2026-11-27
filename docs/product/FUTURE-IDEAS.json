@@ -1,0 +1,110 @@
+{
+  "description": "Kullanıcının ileride değerlendirmek üzere kaydettiği fikirler. Hiçbiri MVP kapsamı, onaylı geliştirme işi veya sürüm/tarih taahhüdü değildir. Yeni fikir eklenirken eski kayıtlar silinmez.",
+  "entries": [
+    {
+      "id": "F-001",
+      "title": "Ortak dolap kullanımı",
+      "category": "Ortak kullanım",
+      "source": "U-27",
+      "date": "2026-11-26",
+      "summary": "Aynı evde yaşayan kişiler tek bir dolabı birlikte kullanabilir.",
+      "details": [
+        "Evdeki kişiler aynı ortak envanteri görür ve kullanır.",
+        "Bir kişi malzeme tükettiğinde miktar ortak dolaptan düşer."
+      ],
+      "history": [
+        {
+          "source": "U-06",
+          "text": "MVP dışında, ilerideki mümkün sürümler için ilk kez kaydedildi."
+        },
+        {
+          "source": "U-27",
+          "text": "Ortak envanterden tüketim düşümüyle ayrıntılandırıldı."
+        }
+      ]
+    },
+    {
+      "id": "F-002",
+      "title": "Tarifi tamamlarken fotoğraf ekleme",
+      "category": "Fotoğraf",
+      "source": "U-27",
+      "date": "2026-11-26",
+      "userNumber": "2.1",
+      "summary": "Tarifi yaptım aşamasında hazırlanan yemeğin fotoğrafı tarife eklenebilir.",
+      "details": [
+        "Fotoğraf ekleme tarifi tamamlama aşamasında sunulabilir.",
+        "Fotoğrafın zorunlu olup olmayacağı ve saklama ayrıntıları henüz belirlenmedi."
+      ],
+      "history": []
+    },
+    {
+      "id": "F-003",
+      "title": "Tarifi uygulama içinde paylaşma",
+      "category": "Sosyal paylaşım",
+      "source": "U-27",
+      "date": "2026-11-26",
+      "userNumber": "2.2",
+      "summary": "Yapılan tarif fotoğraflı veya fotoğrafsız paylaşılabilir; diğer insanlar uygulama üzerinden görebilir.",
+      "details": [
+        "Paylaşım tarif yapıldıktan sonra yapılabilir.",
+        "Fotoğraf zorunlu değildir; fotoğrafsız tarif de paylaşılabilir.",
+        "Başkaları paylaşılan tarifleri uygulamada görebilir."
+      ],
+      "history": []
+    },
+    {
+      "id": "F-004",
+      "title": "Hesap açmadan tarifleri keşfetme",
+      "category": "Keşif",
+      "source": "U-27",
+      "date": "2026-11-26",
+      "summary": "Ziyaretçiler hesap açmadan insanların paylaştığı güncel tarifleri görebilir.",
+      "details": [
+        "Hesapsız ziyaretçi paylaşılan güncel tarifleri inceleyebilir.",
+        "Kendi hesabını oluşturmadan kendine ait dolap veya kayıtlı tarifler oluşturamaz."
+      ],
+      "history": []
+    },
+    {
+      "id": "F-005",
+      "title": "Instagram'a tarif paylaşma",
+      "category": "Sosyal paylaşım",
+      "source": "U-27",
+      "date": "2026-11-26",
+      "summary": "Tarif adı ve görseli Instagram'a paylaşılabilir; Instagram'dan uygulamaya bağlantı verilebilir.",
+      "details": [
+        "Paylaşımda tarifin adı ve görseli yer alır.",
+        "Instagram'dan uygulamaya dönen bir bağlantı bulunabilir.",
+        "Gönderi/hikâye biçimi ve teknik entegrasyon yöntemi henüz belirlenmedi."
+      ],
+      "history": []
+    },
+    {
+      "id": "F-006",
+      "title": "Beslenme ve alerji filtreleri",
+      "category": "Kişiselleştirme",
+      "source": "U-08",
+      "date": "2026-11-24",
+      "summary": "Beslenme tercihleri ve alerjilere göre tarif filtreleme, sonraki sürümlerde değerlendirilebilir.",
+      "details": [
+        "MVP'de bu filtreler yok.",
+        "Kullanıcı önceki konuşmada ileriki sürümler için güzel bir fikir olarak kaydetmemizi istedi; ayrıntılar henüz seçilmedi."
+      ],
+      "history": []
+    },
+    {
+      "id": "F-007",
+      "title": "Eksik ürünler için öneri gönderme",
+      "category": "Malzeme kataloğu",
+      "source": "U-29",
+      "date": "2026-11-26",
+      "summary": "Kullanıcı ortak katalogda gerçekten eksik olduğunu düşündüğü ürünleri bir ürün önerisi bölümünden iletebilir.",
+      "details": [
+        "Bu öneri bölümü MVP kapsamında değil; ileriki sürümlerde değerlendirilecek.",
+        "MVP’de kullanıcı kendisine özel yeni ürün ekleyebilir; bu, ortak kataloğa öneri gönderme işleminden ayrıdır.",
+        "Önerilerin kim tarafından/nasıl değerlendirileceği ve ortak kataloğa eklenme koşulları henüz belirlenmedi."
+      ],
+      "history": []
+    }
+  ]
+}

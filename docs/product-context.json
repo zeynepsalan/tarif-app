@@ -1,0 +1,16 @@
+{
+  "status": "Yeniden düzenlendi; bu dosya güncel gereksinim kaynağı değildir.",
+  "start_here": "../AGENTS.md",
+  "current_state": "../NOW.md",
+  "documentation_index": "README.md",
+  "product": "product/PRODUCT.md",
+  "flows": "product/FLOWS.md",
+  "technical": "technical/SPEC.md",
+  "decisions": "decisions/DECISIONS.md",
+  "open_questions": "OPEN-QUESTIONS.md",
+  "ideas": "product/IDEAS.md",
+  "user_inputs": "history/USER-INPUTS.md",
+  "changes": "history/CHANGELOG.md",
+  "original_snapshot": "archive/product-context.before-reorganization.json",
+  "note": "Önceki bağlam değiştirilmeden arşivlendi. Güncel kararlar ve sonraki cevaplar bağlantılı belgelerde tutulur; arşiv güncel kaynak gibi kullanılmaz."
+}

@@ -1,0 +1,394 @@
+{
+  "language": "tr",
+  "status": "Kullanıcıyla birlikte netleştiriliyor; geliştirme başlamadı.",
+  "decision_policy": "Proje fikri ve ürün kararları kullanıcıya aittir. Yanıtlanmamış konular varsayımla kesinleştirilmez. Kullanıcının cevapları bu dosyaya işlenir.",
+  "confirmed": {
+    "purpose": "Kullanıcının evindeki ve buzdolabındaki malzemeleri uygulamada takip ederek, buzdolabını tekrar araştırmadan elindeki malzemelerle yapabileceği tariflere ulaşmasını sağlamak. Unutulan besinlerin değerlendirilmesine odaklanmak.",
+    "inventory": {
+      "name_candidates_from_user": [
+        "Envanterim",
+        "Dolabım"
+      ],
+      "name_decided": false,
+      "product_fields": [
+        "Malzeme",
+        "Miktar",
+        "Birim"
+      ],
+      "actions": [
+        "Malzeme ekleme",
+        "Malzeme silme",
+        "Miktar güncelleme"
+      ],
+      "staples": {
+        "items": [
+          "Tuz",
+          "Yağ",
+          "Su",
+          "Baharat"
+        ],
+        "placement": "Envanterin başında her biri için elinde var mı anlamında ayrı bir satır.",
+        "default_available": true,
+        "behavior": "Kullanıcı değiştirmediği sürece işaretli kalırlar.",
+        "quantity_tracking": "Henüz belirlenmedi."
+      },
+      "ingredient_entry": [
+        "Hazır listeden malzeme seçme",
+        "Malzeme adını kendisi yazarak ekleme"
+      ],
+      "units": {
+        "explicit_units": [
+          "Adet",
+          "Gram",
+          "Kilogram",
+          "Mililitre",
+          "Litre"
+        ],
+        "scope": "Günlük hayatta yemek yaparken kullanılan kaşık ve bardak gibi mutfak ölçüleri de desteklenecek.",
+        "open_detail": "Kaşık ve bardak türlerinin kesin listesi ve birimler arası dönüşüm kuralları henüz belirlenmedi."
+      }
+    },
+    "recipe_flow": [
+      "Kullanıcı istediği tarif türü için kategori seçer.",
+      "Tarif istemeden önce kaç kişilik istediğini seçer.",
+      "Sadece elimdeki malzemeler seçeneği başlangıçta açıktır; kullanıcı kapatabilir.",
+      "Tarif öner butonuyla öneri ister. Seçenek açıksa yalnızca eldeki malzemeler kullanılır; kapalıysa envanter uygunluğu tarif önerisini sınırlamaz.",
+      "Tarif yapay zekâ ile üretilebilir ve veritabanına kaydedilir; uygun kayıtlı tarifler de önerilebilir.",
+      "Önerilen tarifte kişi sayısına göre hesaplanmış malzeme miktarları doğrudan listelenir.",
+      "İlk öneriden sonra buton Yeniden öner olur; ikinci öneride ilk tarif tekrarlanmaz.",
+      "Bütün tariflerde Tarifi yap tıklanınca tarif, adı ve sağında || göstergesi bulunan alt bara küçülür. Kullanıcı diğer bölümlerde işlem yapabilir.",
+      "Alt bara tıklamak adım adım tarif sayfasını açar; sol üstteki aşağı şevron sayfayı tekrar alt bara küçültür.",
+      "Adımların solundaki yuvarlaklar tamamlandı olarak işaretlenebilir ve tamamlanma yüzdesi görülebilir.",
+      "Anlatımın altındaki Tarifi yaptım tıklanınca, adım işaretlerinden bağımsız olarak bütün tarif yapılmış kabul edilir.",
+      "Pişirme sırasında eklenen malzemeler düşüm hesabında güncel miktarlarıyla dikkate alınır.",
+      "Envanterde kayıtlı malzemeler için Math.max(mevcut - kullanılan, 0) uygulanır; kayıtlı olmayanlara işlem yapılmaz. Düşümün kesin zamanı ve kısa onayın yeni akıştaki yeri henüz net değil.",
+      "Kullanıcı hatalı düşülen miktarları envanterden elle düzeltebilir.",
+      "Yapılan tarifler, yapıldıkları tarihle birlikte Mutfağım bölümünde tutulur."
+    ],
+    "cooking_history": {
+      "name_from_user": "Mutfağım",
+      "mvp_included": true,
+      "content": [
+        "Yapılan tarif",
+        "Tarifin yapıldığı tarih"
+      ],
+      "recording_details": "Tarifi yaptım ile bütün tarif yapılmış sayılır. Geçmiş kaydının kısa düşüm onayıyla kesin işlem sırası ve tekrar yapımların gösterimi henüz belirlenmedi.",
+      "sections": [
+        "Geçmiş Tariflerim",
+        "Favorilerim"
+      ],
+      "favorites": "Kullanıcı henüz yapmadığı tarifleri de daha sonra denemek için kaydedebilir."
+    },
+    "platform": "İlk aşamada web sitesi.",
+    "audience": "İlk MVP kullanıcı ve yakın çevresi için.",
+    "recipe_categories": [
+      "Çorba",
+      "Kahvaltılık",
+      "Salata",
+      "Ana yemek",
+      "Tatlı",
+      "Aperatif"
+    ],
+    "ingredient_filter": {
+      "mvp_control": "Tarif önerilmeden önce Sadece elimdeki malzemeler seçeneği bulunur.",
+      "when_selected": "Yalnızca kullanıcının elindeki malzemelerle tarif önerilir.",
+      "default_selected": true,
+      "when_not_selected": "Malzemelerin kullanıcıda bulunup bulunmaması tarif önerisini sınırlamaz. Öneri eldeki malzemelerin tamamını, bir kısmını veya hiçbirini kullanmayabilir."
+    },
+    "recipe_source": {
+      "generation": "Yapay zekâ ile yeni tarif üretilebilir.",
+      "storage": "Üretilen tarifler veritabanına kaydedilir.",
+      "reuse": "Uygun tarif varsa veritabanından önerilebilir.",
+      "selection": "Kullanıcıya sürekli aynı tarifin önerilmesini önlemek için rastgelelik isteniyor.",
+      "user_example": "6 çorba varsa 7 seçenekli zar gibi seçim; 7 geldiğinde yeni tarif üretme.",
+      "example_status": "Yaklaşım örneği; kesin olasılık veya seçim algoritması olarak kararlaştırılmadı.",
+      "open_detail": "Her istekte yeni üretim ifadesi ile uygun kayıtlı tariflerin kullanımı birlikte belirtildi; kesin seçim ve üretim dengesi henüz belirlenmedi."
+    },
+    "regenerate": {
+      "initial_button": "Tarif öner",
+      "after_first_recommendation": "Yeniden öner",
+      "behavior": "Kullanıcı mevcut tarifi beğenmezse tekrar öneri isteyebilir. İlk önerilen tarif ikinci öneride gelmez.",
+      "longer_term_repetition": "Aynı kullanıcıya sürekli aynı tarif önerilmemesi isteniyor; tekrar engelinin süresi ve kapsamı henüz belirlenmedi."
+    },
+    "servings": {
+      "selection": "Kullanıcı tarif istemeden önce kaç kişilik istediğini seçer.",
+      "recipe_quantities": "Tarifteki malzeme miktarları seçilen kişi sayısına göre hesaplanır.",
+      "inventory_deduction": "Düşüm seçilen kişi sayısına göre tarifte kullanılan miktarlara dayanır; aktif pişirme sırasında eklenen malzemeler de güncel envantere dahil edilir. Kesin düşüm zamanı açık.",
+      "manual_correction": "Kullanıcı yanlış düşülen malzeme miktarını envanterden elle güncelleyebilir veya düzeltebilir.",
+      "confirmation": "Kısa envanter düşüm onayı önceki karardır; yeni Tarifi yap ve alt bar akışındaki konumu henüz belirlenmedi.",
+      "quantity_display": "Kişi sayısına göre hesaplanan malzeme miktarları tarif önerildiği anda tarif içinde gösterilir.",
+      "deduction_editing": "Miktarlar tarif önerisinde görünür; hatalı envanter miktarları elle düzeltilebilir. Ayrı bir düşüm düzenleme ekranı kararlaştırılmadı."
+    },
+    "household_scope": {
+      "mvp": "Aynı evde yaşayanlar için ortak dolap MVP kapsamında değil.",
+      "account_authentication": "Hesap açma ve giriş MVP kapsamında; giriş yöntemi henüz belirlenmedi."
+    },
+    "expiry_tracking": {
+      "mvp_included": false,
+      "decision": "MVP’de son kullanma tarihi takibi yapılmayacak."
+    },
+    "accounts": {
+      "mvp_included": true,
+      "behavior": "Kullanıcı hesap açıp giriş yapar. Aynı hesaba farklı bir cihazdan giriş yaptığında kendi dolabını görebilir.",
+      "authentication_method": "Henüz belirlenmedi."
+    },
+    "dietary_filters": {
+      "mvp_included": false,
+      "decision": "Alerji ve beslenme tercihi filtreleri MVP kapsamında değil."
+    },
+    "recipe_details": {
+      "fields": [
+        "Malzemeler",
+        "Kişi sayısına göre malzeme miktarları",
+        "Yapılış adımları",
+        "Hazırlık süresi",
+        "Pişirme süresi",
+        "Zorluk seviyesi"
+      ]
+    },
+    "difficulty_filter": {
+      "mvp_included": true,
+      "options": [
+        "Kolay",
+        "Orta",
+        "Zor"
+      ],
+      "selection_mode": "Henüz belirlenmedi.",
+      "default": "Henüz belirlenmedi."
+    },
+    "additional_filter_scope": "Kullanıcı şimdilik daha ayrıntılı filtrelemeye gerek olmadığını belirtti. Mevcut kategori, kişi sayısı ve eldeki malzemeler kararları korunur.",
+    "active_cooking": {
+      "start_action": "Tarifi yap",
+      "scope": "Bütün tariflerde geçerli.",
+      "behavior": "Tarifi yap tıklandığında tarif ekranın altında Spotify benzeri bir bara küçülür.",
+      "bar_content": {
+        "title": "Tarifin adı",
+        "right_symbol": "||",
+        "symbol_meaning": "Tarifin şu anda yapılmakta olduğunu gösterir.",
+        "symbol_action": "Kullanıcı sembole duraklatma işlevi tanımlamadı; işlev varsayılmayacak."
+      },
+      "navigation": "Kullanıcı tarif alt bardayken sitenin diğer bölümleriyle etkileşime girebilir ve envantere malzeme ekleyebilir.",
+      "expand": "Bara tıklanınca tarifin adım adım anlatıldığı sayfa açılır.",
+      "minimize": "Sol üstte aşağı bakan şevron (ters ^) bulunur; tıklanınca tarif tekrar alt bara küçülür.",
+      "step_tracking": {
+        "control": "Her adımın solunda küçük, içi boş yuvarlak işaretleme alanı.",
+        "completed_state": "Tıklanınca alan dolu ve içinde tik olacak şekilde görünür.",
+        "progress": "Kullanıcı tarifin yüzde kaçını tamamladığını görebilir.",
+        "mandatory": false,
+        "percentage_calculation": "Hesaplama ayrıntıları henüz belirlenmedi."
+      },
+      "completion": {
+        "action": "Tarifi yaptım",
+        "placement": "Tarif anlatımının en altında.",
+        "behavior": "Adımları tek tek işaretlemek zorunlu değil. Tarifi yaptım tıklandığında bütün tarif yapılmış kabul edilir.",
+        "deduction_confirmation": "Önceki kısa düşüm onayı kararı korunuyor; yeni tamamlama eylemiyle kesin işlem sırası henüz açıkça teyit edilmedi."
+      }
+    },
+    "inventory_deduction": {
+      "new_ingredients": "Aktif tarif sırasında envantere malzeme eklenirse hesapta ekleme sonrasındaki güncel miktar esas alınır; bu miktardan tarifte kullanılan miktar düşülür.",
+      "existing_ingredients_formula": "Math.max(mevcut - kullanılan, 0)",
+      "missing_ingredients": "Envanterde kayıtlı olmayan malzemeler için işlem yapılmaz.",
+      "new_ingredients_lower_bound": "Yeni eklenen miktar da yetersizse aynı sıfır alt sınırının uygulanıp uygulanmayacağı açıkça belirtilmedi.",
+      "deduction_timing": "Malzeme eklenir eklenmez mi, tarif tamamlanınca mı düşüleceği henüz netleştirilmedi.",
+      "confirmation": "Önceden kısa düşüm onayı kararlaştırıldı. Yeni Tarifi yap akışında onayın hangi aşamada çıkacağı henüz belirlenmedi.",
+      "source_wording_note": "Kullanıcı yeni tarif eklemezse ifadesini kullandı; malzeme eklemeyi kastettiği bağlamdan anlaşılıyor ancak açık teyit henüz alınmadı."
+    }
+  },
+  "unresolved_topics": [
+    "İlk sürümün kapsamı",
+    "Birimler ve miktar dönüşümleri",
+    "Uygulama adı ve görsel tasarım",
+    "Kayıtlı tarif ile yeni üretim arasındaki seçim kuralı",
+    "Temel malzemelerin miktar takibi ve baharat ayrıntıları",
+    "Tarif tekrarını engellemenin süresi ve kapsamı",
+    "Kişi sayısı seçiminin başlangıç değeri ve sınırları",
+    "Eksik malzemelerin tarifte gösterimi",
+    "Hesap giriş yöntemi ve veri saklamanın teknik ayrıntıları",
+    "Yapılan tarifin geçmişe kayıt anı ve tekrar yapımların gösterimi",
+    "Aktif pişirme sırasında eklenen yetersiz miktarın sıfır alt sınırı",
+    "Tarifi yaptım, kısa düşüm onayı ve envanter düşümünün kesin işlem sırası",
+    "Başlanan tarifin tamamlanmadan iptali"
+  ],
+  "question_history": [
+    {
+      "id": "platform",
+      "question": "Uygulamayı ilk aşamada hangi platformda kullanmak istiyorsun: mobil uygulama, web sitesi veya ikisi birden?",
+      "answer": "Şimdilik web sitesi."
+    },
+    {
+      "id": "audience",
+      "question": "İlk kullanıcı kitlesi kim olacak; kendin için mi, belirli bir grup için mi, genel kullanıma açık mı düşünüyorsun?",
+      "answer": "İlk MVP kendim ve çevrem için."
+    },
+    {
+      "id": "recipe_categories",
+      "question": "Kategori derken hangi tarif türlerini kastediyorsun? Uygulamada bulunmasını istediğin örnek kategoriler neler?",
+      "answer": "Çorba, Kahvaltılık, Salata, Ana yemek, Tatlı, Aperatif. Kullanıcı ek kategori önerilerine açık; liste genişletilebilir."
+    },
+    {
+      "id": "missing_ingredients",
+      "question": "Tarifler yalnızca dolaptaki malzemelerle mi hazırlanabilsin, yoksa eksik malzemeleri belirterek de öneri sunulsun mu?",
+      "answer": "MVP için tarif öncesinde Sadece elimdeki malzemeler seçeneği. Seçilirse yalnızca eldeki malzemeler kullanılır. Yüzde girişi alternatif fikir."
+    },
+    {
+      "id": "pantry_staples",
+      "question": "Tuz, su, yağ ve baharatlar da kullanıcı tarafından dolaba eklensin mi; yoksa bunlar için farklı bir yaklaşım mı istiyorsun?",
+      "answer": "Envanter başında tuz, yağ, su ve baharat için ayrı kullanılabilirlik satırları; dördü varsayılan işaretli ve kullanıcı değiştirmedikçe öyle kalır."
+    },
+    {
+      "id": "recipe_source",
+      "question": "Tarifler yapay zekâyla yeni mi üretilecek, önceden kayıtlı tariflerden mi seçilecek, yoksa ikisi birlikte mi kullanılacak?",
+      "answer": "Yapay zekâ ile üretim, üretilenleri veritabanına kaydetme ve uygun kayıtlı tarifleri yeniden kullanma. Rastgele öneri ve yeni üretim şansı isteniyor; zar yaklaşımı örnek olarak verildi."
+    },
+    {
+      "id": "ingredient_filter_default",
+      "question": "Sadece elimdeki malzemeler seçeneği başlangıçta açık mı kapalı mı olsun?",
+      "answer": "Başlangıçta açık olsun."
+    },
+    {
+      "id": "missing_ingredient_limits",
+      "question": "Seçenek kapalıyken eksik malzemeler için bir sınır istiyor musun; eksikler tarifte ayrıca gösterilsin mi?",
+      "answer": "Seçenek kapalıyken malzemelerin kullanıcıda bulunup bulunmaması önemsenmez. Tarif eldeki malzemelerin tamamını, bir kısmını veya hiçbirini kullanmayabilir. Eksiklerin ayrıca gösterilmesi yanıtlanmadı."
+    },
+    {
+      "id": "servings",
+      "question": "Tarif istemeden önce kullanıcı kaç kişilik istediğini seçsin mi; miktarlar buna göre hesaplansın mı?",
+      "answer": "Kullanıcı tarif istemeden önce kişi sayısını seçer. Malzeme miktarları ve Tarifi yaptım sonrasındaki envanter düşümü buna göre hesaplanır. Yanlış düşen miktarlar kullanıcı tarafından elle düzeltilebilir."
+    },
+    {
+      "id": "deduction_review",
+      "question": "Tarifi yaptım sonrasında malzemeler ve miktarlar onaydan önce listelensin ve kullanıcı burada miktarları değiştirebilsin mi?",
+      "answer": "Kişi sayısına göre miktarlar tarif önerildiğinde zaten listelensin. Tarifi yaptım ile doğrudan düşülebilir veya malzemelerin envanterden düşeceği mesajına onay verilince düşülebilir; iki seçenek arasında kesin seçim yapılmadı."
+    },
+    {
+      "id": "inventory_entry",
+      "question": "Malzeme eklerken kullanıcı hazır bir listeden mi seçsin, ismini kendisi mi yazsın, yoksa ikisi de mümkün mü olsun?",
+      "answer": "Hem hazır listeden seçim hem malzeme adını yazarak ekleme mümkün olsun."
+    },
+    {
+      "id": "accounts",
+      "question": "İlk MVP’de herkes kendi hesabıyla giriş yapıp ayrı dolabını mı tutsun; ortak dolap ihtiyacı var mı?",
+      "answer": "Aynı ev/ortak dolap MVP kapsamında düşünülmesin, gelecek sürüm fikri olarak kaydedilsin. Hesap ve giriş gerekliliği ayrıca yanıtlanmadı."
+    },
+    {
+      "id": "deduction_confirmation_choice",
+      "question": "MVP için Tarifi yaptım ile doğrudan düşüm mü, yoksa envanterden düşüleceğini belirten kısa bir onay mı olsun?",
+      "answer": "Kısa onay çıksın."
+    },
+    {
+      "id": "expiry_tracking",
+      "question": "Son kullanma tarihi MVP’de olsun mu? Olacaksa kullanıcı malzeme eklerken tarih girsin ve yakın tarihli malzemeler önceliklendirilsin mi?",
+      "answer": "MVP’de son kullanma tarihi takibi yapılmasın."
+    },
+    {
+      "id": "cooking_history_scope",
+      "question": "Mutfağım bölümünde yapılan tariflerin tutulması MVP’ye dahil mi; dahilse tarif ve yapıldığı tarih saklansın mı?",
+      "answer": "Mutfağım ve tarifin yapıldığı tarihin saklanması MVP’ye dahil."
+    },
+    {
+      "id": "login_requirement",
+      "question": "MVP’de kullanıcılar hesap açıp giriş yapsın mı; dolaplarına farklı cihazlardan erişmeleri gerekli mi?",
+      "answer": "Evet; hesap açma, giriş ve aynı hesapla farklı cihazlardan dolaba erişim isteniyor."
+    },
+    {
+      "id": "dietary_constraints",
+      "question": "MVP’de alerji veya beslenme tercihleri için filtreler olsun mu; varsa hangileri?",
+      "answer": "MVP’de olmayacak; ileriki sürümler için fikir olarak saklansın."
+    },
+    {
+      "id": "insufficient_stock",
+      "question": "Örneğin envanterde 2 yumurta varken önerilen tarifte 3 yumurta varsa, Tarifi yaptım onayı sonrasında envanterdeki yumurta miktarı 0 olsun mu? Envanterde hiç kayıtlı olmayan malzemeler için de işlem yapılmasın mı?",
+      "answer": "Kullanıcı şu anda kararsız; karar ertelendi.",
+      "clarification_status": "Kullanıcı soruyu anlamadığını belirtti; karar verilmedi.",
+      "decision_status": "Açık; hiçbir düşüm davranışı onaylanmadı."
+    },
+    {
+      "id": "recipe_presentation",
+      "question": "Her Tarif öner isteğinde tek tarif mi gösterilsin, yoksa birkaç alternatif birlikte mi sunulsun?",
+      "answer": "Kullanıcı zamanı geldiğinde konunun tekrar açılmasını istedi; tek tarif veya birkaç alternatif arasında seçim yapılmadı.",
+      "decision_status": "Ertelendi."
+    },
+    {
+      "id": "recipe_details",
+      "question": "Tarif detayında malzemeler, miktarlar ve yapılış adımları dışında hazırlık/pişirme süresi veya zorluk seviyesi gibi bilgiler de olsun mu?",
+      "answer": "Süre ve zorluk bilgileri olsun. Filtrelerde Kolay, Orta, Zor seçenekleri yer alsın; şimdilik daha ayrıntılı filtreleme gerekmez."
+    },
+    {
+      "id": "ingredient_units",
+      "question": "MVP’de hangi ölçü birimleri olsun? Adet, gram, kilogram, mililitre ve litre yeterli mi; kaşık ve bardak da ister misin?",
+      "answer": "Günlük yemek yapımında kullanılan birimler olsun; adet, gram, kg, ml ve litre de dahil."
+    },
+    {
+      "id": "recipe_favorites",
+      "question": "Kullanıcı henüz yapmadığı bir tarifi daha sonra denemek için favorilere kaydedebilsin mi, yoksa MVP’de yalnızca yapılan tariflerin geçmişi yeterli mi?",
+      "answer": "Yapılmamış tarifler de kaydedilebilsin. Mutfağım içinde Geçmiş Tariflerim ve Favorilerim olsun."
+    },
+    {
+      "id": "insufficient_stock_update",
+      "answer": "Kullanıcı Tarifi yap ile başlayan alt bar akışını belirtti. Bu sırada eklenen malzemeler için ekleme sonrası mevcut miktar - kullanılan miktar; malzeme eklenmezse kayıtlı olmayanlara işlem yok, kayıtlı olanlar için Math.max(mevcut-kullanılan, 0).",
+      "supersedes": "insufficient_stock kararının ertelenmiş durumu; temel hesaplama kuralı artık kullanıcı tarafından belirlendi."
+    },
+    {
+      "id": "cooking_completion",
+      "question": "Alt barda Pişirmeyi bitir gibi bir eylem olsun ve kısa onaydan sonra tüm malzemeler bir kez düşülsün mü; yoksa malzeme eklenir eklenmez düşüm mü istiyorsun?",
+      "answer": "Tarif anlatımının altında Tarifi yaptım eylemi olacak; bütün adımlar işaretlenmese de tarif tamamlanmış sayılır. Düşümün kesin zamanı ve kısa onayın işlem sırası henüz açıkça yanıtlanmadı."
+    },
+    {
+      "id": "cooking_flow_scope",
+      "question": "Tarifi yap ve alt bar akışı yalnızca malzemesi eksik tariflerde mi, bütün tariflerde mi geçerli olsun?",
+      "answer": "Tüm tariflerde geçerli."
+    },
+    {
+      "id": "active_recipe_ui",
+      "answer": "Spotify benzeri alt barda tarif adı ve sağda yapılmakta olduğunu gösteren ||. Bara tıklanınca adım adım tarif sayfası açılır. Sol üstte aşağı şevronla bara küçültülür. Adımların solunda boş yuvarlaklar tıklanınca dolu ve tikli olur; ilerleme yüzdesi görünür. En altta Tarifi yaptım ile bütün tarif yapılmış sayılır; adımları işaretlemek zorunlu değildir."
+    }
+  ],
+  "proposals_awaiting_user_decision": {
+    "additional_recipe_categories": [
+      "Meze",
+      "Hamur işi",
+      "İçecek"
+    ],
+    "status": "Öneridir; kullanıcı henüz onaylamadı."
+  },
+  "alternative_ideas_from_user": [
+    {
+      "idea": "Kullanıcının sayı gireceği bir yüzde alanıyla elimdeki malzemeler oranını belirlemesi.",
+      "status": "MVP için ilk yaklaşım tercih edildi; yüzde yaklaşımı alternatif fikir olarak tutuluyor.",
+      "percentage_definition": "Yüzdenin nasıl hesaplanacağı henüz belirlenmedi."
+    }
+  ],
+  "future_version_ideas": [
+    {
+      "idea": "Aynı evde yaşayanların ortak dolap kullanması.",
+      "source": "Kullanıcı bu fikrin ilerideki mümkün sürümler için kaydedilmesini istedi.",
+      "status": "MVP dışında; gelecekte değerlendirilmek üzere kayıtlı, geliştirme taahhüdü yok."
+    },
+    {
+      "idea": "Alerji ve beslenme tercihlerine göre tarif filtreleme.",
+      "source": "Kullanıcı gelecek sürümler için güzel bir fikir olarak belirtti.",
+      "status": "MVP dışında; gelecekte değerlendirilmek üzere kayıtlı, geliştirme taahhüdü yok."
+    }
+  ],
+  "pending_questions": [
+    {
+      "id": "deduction_timing_final",
+      "question": "Pişirme sırasında eklenen malzemeler yalnızca envanteri güncellesin; Tarifi yaptım ve kısa onay sonrasında güncel envanterden bir kez düşüm yapılsın mı?",
+      "answer": null
+    },
+    {
+      "id": "cooking_cancel",
+      "question": "Başlanan tarif iptal edilebilsin mi? İptalde malzemeler düşülmesin ve geçmişe yapılmış olarak kaydedilmesin mi?",
+      "answer": null
+    }
+  ],
+  "deferred_decisions": [
+    {
+      "id": "recipe_presentation",
+      "topic": "Bir öneri isteğinde tek tarif mi birkaç alternatif mi gösterileceği.",
+      "status": "Ertelendi; kullanıcı zamanı geldiğinde konunun tekrar açılmasını istedi.",
+      "approved_behavior": null,
+      "revisit_when": "Tarif önerisi ekranının akışı netleştirilirken, tasarım veya uygulama kararı vermeden önce kullanıcıya yeniden sor."
+    }
+  ]
+}

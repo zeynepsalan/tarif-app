@@ -1,0 +1,56 @@
+{
+  "description": "U-32 talebiyle öğretici teknik soru-cevap bölümünden çıkarılan proje durum soruları. Geçmişi korumak için burada tutulur; HTML teknik soru-cevap görünümüne dahil edilmez.",
+  "moved_on": "2026-11-26",
+  "source": "U-32",
+  "entries": [
+    {
+      "id": "TQ-004",
+      "category": "Teknik planlama",
+      "date": "2026-11-26",
+      "source": "U-28",
+      "title": "Açık konularda acilen netleştirmemiz gereken ne var?",
+      "question": "Açık Konularda acilen netlik getirmemiz gereken bir konu var mı?",
+      "answer": [
+        "Şu an belge ve plan çalışmasını durduran acil bir engel yok. Aşağıdaki öncelik sırası asistan değerlendirmesidir; kullanıcı kararı değildir.",
+        "Veri modeline geçmeden yeni malzemenin ortak katalogda mı kullanıcıya özel mi olacağını netleştirmeliyiz. Bu, önerilerin kimlere görüneceğini ve erişim yapısını etkiler. Harf duyarsız tam eşleşme kuralı zaten kararlıdır.",
+        "Birim davranışı veri modelini ve tüketim hesabını etkiler. Örneğin dolapta adet tutulan yumurtanın tarifte gram verilmesi durumunun nasıl ele alınacağı açık. Bardak/kaşık yalnız yaklaşık sunum olarak kalacak.",
+        "Tarif ekranını tasarlamadan önce tek tarif mi birkaç alternatif mi gösterileceği konusunu yeniden açacağız. Kullanıcı bu kararı ilgili aşamaya ertelemişti.",
+        "Üretim başarısız olup uygun kayıt da bulunmadığında gösterilecek davranış öneri akışı tamamlanmadan önce seçilmeli. Model/sağlayıcı ve deployment kullanıcı isteğiyle daha sonraya bırakıldı."
+      ],
+      "revisions": [
+        {
+          "date": "2026-11-26",
+          "source": "U-29",
+          "text": "Öncelikli iki konu netleşti: yeni ürün yalnız sahibine görünür; aramada yazım/ı-i farkları benzer öneri verir. İzinli birimler ürün bazında belirlenir, yumurta yalnız adet. Önceki katalog kapsamı ve yumurtanın gram/adet dönüşümü örneği artık açık karar değildir. Eksik ürün önerisi bölümü gelecek fikri F-007."
+        }
+      ],
+      "links": [
+        {
+          "label": "Açık konuların güncel kaydı",
+          "url": "../docs/OPEN-QUESTIONS.md"
+        }
+      ]
+    },
+    {
+      "id": "TQ-005",
+      "category": "Teknik planlama",
+      "date": "2026-11-26",
+      "source": "U-30",
+      "title": "Devam etmemizi engelleyen açık bir konu kaldı mı?",
+      "question": "Şuanda açık kalan bir nokta var mı devam etmemiz için?",
+      "answer": [
+        "Veri modelini ve geliştirme planını hazırlamayı durduran kritik bir açık karar kalmadı. Bu, asistanın ilerleme değerlendirmesidir; bütün ayrıntıların kesinleştiği veya kullanıcı kabulünün alındığı anlamına gelmez.",
+        "U-29 ile yeni ürünlerin yalnız sahibine görünmesi ve izinli birimlerin ürün bazında belirlenmesi kararlaştırıldı. Yumurta yalnız adet ile tutulur.",
+        "Tam ürün-birim listeleri ve kullanıcıya özel ürünün birim seçimi veri/ekleme akışı sırasında ele alınabilir. Tek/birkaç tarif ekran tasarımından, uygun tarif de üretim de yoksa davranış öneri akışının tamamlanmasından önce seçilmelidir.",
+        "Sıradaki somut çalışma veri modeli ve geliştirme planıdır. Ana tarif uygulamasının kodlaması veya deployment henüz başlatılmadı."
+      ],
+      "revisions": [],
+      "links": [
+        {
+          "label": "Güncel açık konular",
+          "url": "../docs/OPEN-QUESTIONS.md"
+        }
+      ]
+    }
+  ]
+}
